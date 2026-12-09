@@ -100,7 +100,9 @@
   --cg-surface-sunken: var(--cg-neutral-50);
   --cg-fg: var(--cg-brand-primary);
   --cg-fg-muted: var(--cg-brand-neutral);
-  --cg-fg-subtle: var(--cg-neutral-400);
+  /* Text tone (captions, timestamps, keys): kept at >= 4.5:1 on surface, bg, surface-sunken and accent-tint for the
+     default brand, so it sits close to fg-muted (the Credigit Slate itself is only ~5.7:1 on white). */
+  --cg-fg-subtle: color-mix(in oklab, var(--cg-brand-neutral) 96%, white);
   --cg-border: var(--cg-neutral-200);
   --cg-border-strong: var(--cg-neutral-300);
   --cg-action: var(--cg-accent-600); /* deeper Ember (~#C2330F): white text passes AA 4.5:1 */
@@ -127,7 +129,9 @@
   --cg-surface-sunken: var(--cg-neutral-100);
   --cg-fg: var(--cg-brand-primary);
   --cg-fg-muted: var(--cg-brand-neutral);
-  --cg-fg-subtle: var(--cg-neutral-400);
+  /* Text tone (captions, timestamps, keys): kept at >= 4.5:1 on surface, bg, surface-sunken and accent-tint for the
+     default brand, so it sits close to fg-muted (the Credigit Slate itself is only ~5.7:1 on white). */
+  --cg-fg-subtle: color-mix(in oklab, var(--cg-brand-neutral) 96%, white);
   --cg-border: var(--cg-neutral-200);
   --cg-border-strong: var(--cg-neutral-300);
   --cg-action: var(--cg-accent-600); /* deeper Ember (~#C2330F): white text passes AA 4.5:1 */
@@ -153,8 +157,10 @@
   --cg-surface: color-mix(in oklab, var(--cg-brand-primary) 90%, white);
   --cg-surface-sunken: var(--cg-primary-700);
   --cg-fg: #FFFFFF;
-  --cg-fg-muted: var(--cg-neutral-200);
-  --cg-fg-subtle: var(--cg-neutral-300);
+  /* Secondary text is white mixed into this theme's own surface, so it keeps >= 4.5:1 on the surface and on
+     bg-fg/5 / bg-fg/10 overlays for any brand primary dark enough for white text (see docs/CONVENTIONS.md, contrast). */
+  --cg-fg-muted: color-mix(in oklab, white 90%, var(--cg-surface));
+  --cg-fg-subtle: color-mix(in oklab, white 80%, var(--cg-surface));
   --cg-border: color-mix(in oklab, white 14%, transparent);
   --cg-border-strong: color-mix(in oklab, white 28%, transparent);
   --cg-action: var(--cg-accent-600); /* deeper Ember (~#C2330F): white text passes AA 4.5:1 */
@@ -165,7 +171,7 @@
   --cg-on-emphasis: var(--cg-brand-primary);
   --cg-link: var(--cg-accent-300);
   --cg-accent-tint: color-mix(in oklab, var(--cg-brand-accent) 18%, var(--cg-surface));
-  --cg-accent-text: var(--cg-accent-300);
+  --cg-accent-text: var(--cg-accent-200);
   --cg-focus: var(--cg-accent-400);
   --cg-logo-ink: #FFFFFF;
   --cg-logo-accent: var(--cg-brand-accent);
@@ -180,8 +186,10 @@
   --cg-surface: var(--cg-brand-primary);
   --cg-surface-sunken: var(--cg-primary-900);
   --cg-fg: #FFFFFF;
-  --cg-fg-muted: var(--cg-neutral-200);
-  --cg-fg-subtle: var(--cg-neutral-300);
+  /* Secondary text is white mixed into this theme's own surface, so it keeps >= 4.5:1 on the surface and on
+     bg-fg/5 / bg-fg/10 overlays for any brand primary dark enough for white text (see docs/CONVENTIONS.md, contrast). */
+  --cg-fg-muted: color-mix(in oklab, white 90%, var(--cg-surface));
+  --cg-fg-subtle: color-mix(in oklab, white 80%, var(--cg-surface));
   --cg-border: color-mix(in oklab, white 12%, transparent);
   --cg-border-strong: color-mix(in oklab, white 24%, transparent);
   --cg-action: var(--cg-accent-600); /* deeper Ember (~#C2330F): white text passes AA 4.5:1 */
@@ -192,7 +200,7 @@
   --cg-on-emphasis: var(--cg-brand-primary);
   --cg-link: var(--cg-accent-300);
   --cg-accent-tint: color-mix(in oklab, var(--cg-brand-accent) 18%, var(--cg-surface));
-  --cg-accent-text: var(--cg-accent-300);
+  --cg-accent-text: var(--cg-accent-200);
   --cg-focus: var(--cg-accent-400);
   --cg-logo-ink: #FFFFFF;
   --cg-logo-accent: var(--cg-brand-accent);

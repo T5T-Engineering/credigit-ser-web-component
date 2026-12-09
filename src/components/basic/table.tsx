@@ -1,4 +1,6 @@
-import type { ComponentProps } from "react";
+"use client";
+
+import { useEffect, useRef, useState, type ComponentProps } from "react";
 
 import { cx } from "../../utils/cx";
 
@@ -10,12 +12,60 @@ export type TableProps = ComponentProps<"table"> & {
   stickyHeader?: boolean;
   /** Classes for the scrolling wrapper (e.g. `max-h-96` with `stickyHeader`, or `bg-surface p-2 shadow-sm`). */
   containerClassName?: string;
+  /**
+   * Accessible name of the scrolling wrapper while it scrolls (it then becomes a focusable `region` so keyboard users
+   * can scroll it). Defaults to the table's `aria-label`, then its `aria-labelledby`, then "Scrollable table".
+   */
+  scrollLabel?: string;
 };
 
-/** Bolt data table: rounded scrolling wrapper, soft grey rounded header row, hairline row dividers. */
-export function Table({ striped = false, stickyHeader = false, containerClassName, className, ...props }: TableProps) {
+/** True while the element's content overflows it (re-checked when the element or its content resizes). */
+function useOverflows<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [overflows, setOverflows] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const check = () => setOverflows(el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight);
+    check();
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", check);
+      return () => window.removeEventListener("resize", check);
+    }
+    const observer = new ResizeObserver(check);
+    observer.observe(el);
+    if (el.firstElementChild) observer.observe(el.firstElementChild);
+    return () => observer.disconnect();
+  }, []);
+  return [ref, overflows] as const;
+}
+
+/**
+ * Bolt data table: rounded scrolling wrapper, soft grey rounded header row, hairline row dividers. When the wrapper
+ * scrolls it is a keyboard-focusable, named `region` (WCAG 2.1.1; axe `scrollable-region-focusable`).
+ */
+export function Table({ striped = false, stickyHeader = false, containerClassName, scrollLabel, className, ...props }: TableProps) {
+  const [containerRef, scrolls] = useOverflows<HTMLDivElement>();
+  const labelledBy = scrollLabel === undefined && props["aria-label"] === undefined ? props["aria-labelledby"] : undefined;
+  const regionProps = scrolls
+    ? {
+        role: "region",
+        tabIndex: 0,
+        "aria-label": labelledBy ? undefined : (scrollLabel ?? props["aria-label"] ?? "Scrollable table"),
+        "aria-labelledby": labelledBy,
+      }
+    : {};
   return (
-    <div className={cx("relative w-full rounded-2xl squircle", stickyHeader ? "overflow-auto" : "overflow-x-auto", containerClassName)}>
+    <div
+      ref={containerRef}
+      {...regionProps}
+      className={cx(
+        "relative w-full rounded-2xl squircle",
+        stickyHeader ? "overflow-auto" : "overflow-x-auto",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+        containerClassName,
+      )}
+    >
       <table
         className={cx(
           "w-full border-separate border-spacing-0 text-start text-sm text-fg-muted",

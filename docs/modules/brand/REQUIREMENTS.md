@@ -46,7 +46,7 @@ Not applicable (consumers enforce). The library holds no permission catalogue an
 | BRD-FR-07 | `colors` — JS mirror of tokens for canvas / PDF / e-mail. | [CONVENTIONS §5](../../CONVENTIONS.md) |
 | BRD-FR-08 | `cx` — Class-name join helper. | [CONVENTIONS §5](../../CONVENTIONS.md) |
 | BRD-FR-10 | `BrandProvider tenantId` / `brandStorageKey(tenantId)` — Tenant-scoped persistence: with `tenantId` the stored brand lives under `credigit.brand.<tenantId>`, so tenants sharing a browser never see each other's brand. Without `tenantId` (and without `storageKey`) the key stays `credigit.brand` (backward compatible); an explicit `storageKey` wins over both. `brandBootScript(brandStorageKey(tenantId))` reads the same key before paint. | Invariant 2 (per-tenant brand), brand IMPLEMENTATION §10 gap |
-| BRD-FR-09 | `CSS tokens` — `@font-face` Baloo 2, brand scales, status colours, surface themes, density, Tailwind `@theme`. | [CONVENTIONS §5](../../CONVENTIONS.md) |
+| BRD-FR-09 | `CSS tokens` — `@font-face` Baloo 2, brand scales, status colours, surface themes, density, Tailwind `@theme`. Text tones (`fg`, `fg-muted`, `fg-subtle`, `accent-text`) reach 4.5:1 on every surface of every theme for the default brand; dark-theme secondary text is derived from the theme surface so it follows the tenant primary. | [CONVENTIONS §5](../../CONVENTIONS.md) |
 
 ## 4. Business rules and parameters
 

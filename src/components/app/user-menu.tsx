@@ -106,18 +106,23 @@ export function UserMenu({
       align="end"
       className={className}
       linkComponent={linkComponent}
-      triggerLabel={`${labels.menu ?? "Account menu"}: ${user.name}${user.role ? `, ${user.role}` : ""}`}
       triggerClassName={cx(
         "squircle inline-flex h-11 max-w-64 cursor-pointer items-center gap-2.5 rounded-full py-1 pr-2 pl-1 text-left text-fg transition-colors duration-150 ease-bolt hover:bg-fg/5",
         focusRing,
       )}
       trigger={
+        // The accessible name comes from the content (no aria-label), so it always starts with the visible text
+        // (WCAG 2.5.3 label in name): "<name> <role>, <menu label>". The avatar initials are aria-hidden; in compact mode
+        // the name and role are visually hidden below `md` but stay in the name.
         <>
           <Avatar name={user.name} src={user.avatarSrc} size="small" aria-hidden="true" className="bg-accent-tint text-accent-text" />
-          <span className={cx("min-w-0 flex-col leading-tight", compact ? "hidden md:flex" : "flex")}>
+          <span className={cx("min-w-0 flex-col leading-tight", compact ? "sr-only md:not-sr-only md:flex" : "flex")}>
             <span className="truncate text-sm font-semibold text-fg">{user.name}</span>
+            {/* Separates name and role in the text content, so they read as separate words. */}
+            {user.role ? " " : null}
             {user.role ? <span className="truncate text-xs text-fg-muted">{user.role}</span> : null}
           </span>
+          <span className="sr-only">, {labels.menu ?? "Account menu"}</span>
           <ChevronDown aria-hidden="true" className={cx("size-4 shrink-0 text-fg-muted", compact && "hidden md:block")} />
         </>
       }

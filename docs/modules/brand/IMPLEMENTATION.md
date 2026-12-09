@@ -75,6 +75,7 @@ Vitest + Testing Library (`vitest.config.ts`, `vitest.setup.ts`).
 | `src/components/utilities/brand-settings-panel.test.tsx` | `BrandProvider` |
 | `src/brand/brand.test.ts` | `mergeBrand`, `isHexColor` |
 | `src/brand/brand-storage.test.tsx` | `brandStorageKey`, `BrandProvider tenantId` / `storageKey` precedence, tenant isolation |
+| `src/styles/credigit-contrast.test.ts` | `credigit.css` text tokens: evaluates the custom properties (oklab `color-mix`) and checks `fg`, `fg-muted`, `fg-subtle`, `accent-text` ≥ 4.5:1 on every theme background for the default brand, and the xdark side-navigation surface for sample tenant brands |
 
 ## 9. Requirements traceability
 
@@ -88,7 +89,7 @@ Vitest + Testing Library (`vitest.config.ts`, `vitest.setup.ts`).
 | BRD-FR-06 | `src/brand/Logo.tsx` | — | Done (no test) |
 | BRD-FR-07 | `src/theme/tokens.ts` | — | Done (no test) |
 | BRD-FR-08 | `src/utils/cx.ts` | — | Done (no test) |
-| BRD-FR-09 | `src/styles/credigit.css` | — | Done (no test) |
+| BRD-FR-09 | `src/styles/credigit.css` | `credigit-contrast.test.ts` (text contrast) | Done |
 | BRD-FR-10 | `src/brand/BrandProvider.tsx`, `src/brand/brand.ts` | `brand-storage.test.tsx` | Done |
 
 ## 10. Gaps against the invariants
@@ -96,6 +97,7 @@ Vitest + Testing Library (`vitest.config.ts`, `vitest.setup.ts`).
 - Brand persistence is browser localStorage only; the authoritative per-tenant brand must still be loaded by the app into `initialBrand` from tenant configuration. Apps must pass `tenantId` (closed TD-009) so stored brands do not bleed across tenants on shared browsers.
 - Invariant 9 connector-ready: Google Fonts outbound call recorded as WC-INT-01 in [integration-points.md](../../integration-points.md).
 - `Logo` and `tokens.ts` have no tests.
+- Text contrast holds for the default brand; tenant neutral / primary colours are not validated for contrast (TD-023).
 - Invariant 8: the literal defaults listed in §5 are registered as exceptions in [TECH-DEBT.md](../../../TECH-DEBT.md) (ids in §11 and next to each literal in the code).
 - Invariant 12: permission checks are out of scope for a library; apps must gate every action that these components render.
 
@@ -107,4 +109,5 @@ Registered in [TECH-DEBT.md](../../../TECH-DEBT.md):
 |---|---|---|
 | TD-008 | Status colours (success / warning / danger / info) are provisional, not in the brand kit | Open |
 | TD-009 | Brand persistence key was not tenant-scoped (`credigit.brand` shared by every tenant on a browser) | Closed |
-| TD-019 | Components without dedicated tests: `Logo`, `tokens.ts`, `AppHeader`, `UserMenu`, `CommentThread`, `AiInsightCard`, `DocumentList`, `TenantSwitcher`, `ActivityFeed` / `AuditTrail`, `ChipInput`, `RoleMultiSelect`, `RuleCard` | Open |
+| TD-023 | Text contrast depends on tenant brand colours, and only the accent is checked | Open |
+| TD-019 | Components without dedicated tests: `Logo`, `tokens.ts`, `AppHeader`, `CommentThread`, `AiInsightCard`, `DocumentList`, `TenantSwitcher`, `ActivityFeed` / `AuditTrail`, `ChipInput`, `RoleMultiSelect`, `RuleCard` | Open |

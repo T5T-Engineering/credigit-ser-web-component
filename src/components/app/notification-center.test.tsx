@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
+import { labelInName } from "../../utils/test-a11y";
 import { NotificationCenter, type AppNotification } from "./notification-center";
 
 const initial: AppNotification[] = [
@@ -28,6 +29,22 @@ function Harness() {
 }
 
 describe("NotificationCenter", () => {
+  it("names the bell with the badge text it shows, also above nine unread (WCAG 2.5.3)", () => {
+    const many: AppNotification[] = Array.from({ length: 12 }, (_, i) => ({ id: String(i), title: `Item ${i}` }));
+    const { rerender } = render(<NotificationCenter notifications={many} />);
+    const bell = screen.getByRole("button", { name: "Notifications, 9+ unread" });
+    expect(bell).toHaveTextContent("9+");
+    expect(labelInName(bell.getAttribute("aria-label") ?? "", bell.textContent ?? "")).toBe(true);
+
+    rerender(<NotificationCenter notifications={many.slice(0, 3)} />);
+    const few = screen.getByRole("button", { name: "Notifications, 3 unread" });
+    expect(labelInName(few.getAttribute("aria-label") ?? "", few.textContent ?? "")).toBe(true);
+  });
+
+  it("label-in-name check rejects a name that hides the visible badge text", () => {
+    expect(labelInName("Notifications, 12 unread", "9+")).toBe(false);
+  });
+
   it("shows the unread count, marks one read and then all read", async () => {
     const user = userEvent.setup();
     render(<Harness />);

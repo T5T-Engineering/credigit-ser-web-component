@@ -103,4 +103,4 @@ Registered in [TECH-DEBT.md](../../../TECH-DEBT.md):
 | ID | Item | Status |
 |---|---|---|
 | TD-011 | `DataTable.defaultPageSize` = 10, `pageSizeOptions` = 10/25/50/100 | Open |
-| TD-019 | Components without dedicated tests: `Logo`, `tokens.ts`, `AppHeader`, `UserMenu`, `CommentThread`, `AiInsightCard`, `DocumentList`, `TenantSwitcher`, `ActivityFeed` / `AuditTrail`, `ChipInput`, `RoleMultiSelect`, `RuleCard` | Open |
+| TD-019 | Components without dedicated tests: `Logo`, `tokens.ts`, `AppHeader`, `CommentThread`, `AiInsightCard`, `DocumentList`, `TenantSwitcher`, `ActivityFeed` / `AuditTrail`, `ChipInput`, `RoleMultiSelect`, `RuleCard` | Open |
