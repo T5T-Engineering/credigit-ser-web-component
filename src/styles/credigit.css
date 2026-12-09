@@ -98,6 +98,8 @@
   --cg-bg: #FFFFFF;
   --cg-surface: #FFFFFF;
   --cg-surface-sunken: var(--cg-neutral-50);
+  /* Data tiles (cards, stat tiles): a light tint of the side-menu navy (follows the tenant's primary colour). */
+  --cg-tile: color-mix(in oklab, var(--cg-brand-primary) 7%, white);
   --cg-fg: var(--cg-brand-primary);
   --cg-fg-muted: var(--cg-brand-neutral);
   --cg-fg-subtle: var(--cg-neutral-400);
@@ -125,6 +127,7 @@
   --cg-bg: var(--cg-neutral-50);
   --cg-surface: #FFFFFF;
   --cg-surface-sunken: var(--cg-neutral-100);
+  --cg-tile: color-mix(in oklab, var(--cg-brand-primary) 7%, white);
   --cg-fg: var(--cg-brand-primary);
   --cg-fg-muted: var(--cg-brand-neutral);
   --cg-fg-subtle: var(--cg-neutral-400);
@@ -152,6 +155,7 @@
   --cg-bg: var(--cg-brand-primary);
   --cg-surface: color-mix(in oklab, var(--cg-brand-primary) 90%, white);
   --cg-surface-sunken: var(--cg-primary-700);
+  --cg-tile: var(--cg-surface);
   --cg-fg: #FFFFFF;
   --cg-fg-muted: var(--cg-neutral-200);
   --cg-fg-subtle: var(--cg-neutral-300);
@@ -179,6 +183,7 @@
   --cg-bg: var(--cg-primary-800);
   --cg-surface: var(--cg-brand-primary);
   --cg-surface-sunken: var(--cg-primary-900);
+  --cg-tile: var(--cg-surface);
   --cg-fg: #FFFFFF;
   --cg-fg-muted: var(--cg-neutral-200);
   --cg-fg-subtle: var(--cg-neutral-300);
@@ -268,6 +273,7 @@
   --color-bg: var(--cg-bg);
   --color-surface: var(--cg-surface);
   --color-surface-sunken: var(--cg-surface-sunken);
+  --color-tile: var(--cg-tile);
   --color-fg: var(--cg-fg);
   --color-fg-muted: var(--cg-fg-muted);
   --color-fg-subtle: var(--cg-fg-subtle);
