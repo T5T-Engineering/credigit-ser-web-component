@@ -89,14 +89,14 @@ export function SideNav({
 
       {environment ? (
         collapsed ? (
-          <p className="mt-5 text-center font-mono text-[10px] uppercase tracking-[0.08em] text-accent-300" title={`Environment: ${environment}`}>
+          <p className="mt-5 text-center font-mono text-[10px] uppercase tracking-[0.08em] text-accent-text" title={`Environment: ${environment}`}>
             <span className="sr-only">Environment: </span>
             {environment.slice(0, 3)}
           </p>
         ) : (
           <div className="squircle mt-5 rounded-2xl bg-fg/5 px-4 py-3">
             <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-fg-subtle">Environment</p>
-            <p className="mt-0.5 text-xs font-semibold text-accent-300">{environment}</p>
+            <p className="mt-0.5 text-xs font-semibold text-accent-text">{environment}</p>
           </div>
         )
       ) : null}

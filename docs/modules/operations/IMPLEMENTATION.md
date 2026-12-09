@@ -114,4 +114,4 @@ Registered in [TECH-DEBT.md](../../../TECH-DEBT.md):
 |---|---|---|
 | TD-013 | `RuleValueInput` / `formatRuleValue` default currency `NGN` (₦) and locale `en-NG` | Open |
 | TD-014 | `WorkflowInstanceCard` clock ticks every 30 s | Open |
-| TD-019 | Components without dedicated tests: `Logo`, `tokens.ts`, `AppHeader`, `UserMenu`, `CommentThread`, `AiInsightCard`, `DocumentList`, `TenantSwitcher`, `ActivityFeed` / `AuditTrail`, `ChipInput`, `RoleMultiSelect`, `RuleCard` | Open |
+| TD-019 | Components without dedicated tests: `Logo`, `tokens.ts`, `AppHeader`, `CommentThread`, `AiInsightCard`, `DocumentList`, `TenantSwitcher`, `ActivityFeed` / `AuditTrail`, `ChipInput`, `RoleMultiSelect`, `RuleCard` | Open |

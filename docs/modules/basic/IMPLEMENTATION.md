@@ -46,7 +46,7 @@ React 19 function components, TypeScript strict, Tailwind 4 token utilities, luc
 | `Icon` | `src/components/basic/icon.tsx` | lucide icon wrapper; decorative unless `label` is set. |
 | `List` | `src/components/basic/list.tsx` | Unordered / ordered / check / inline lists. |
 | `Avatar` | `src/components/basic/avatar.tsx` | Image or initials avatar. |
-| `Table`, `TableHead`, `TableBody`, `TableRow`, `TableHeaderCell`, `TableCell` | `src/components/basic/table.tsx` | Styled native table, numeric cells, striped and sticky header. |
+| `Table`, `TableHead`, `TableBody`, `TableRow`, `TableHeaderCell`, `TableCell` | `src/components/basic/table.tsx` | Styled native table, numeric cells, striped and sticky header; a scrolling wrapper becomes a focusable named region (`scrollLabel`). |
 | `SegmentedControl` | `src/components/basic/segmented-control.tsx` | Radiogroup of pill options with keyboard support. |
 | `Tone`, `toneStyles` | `src/components/basic/tone.ts` | Single `Tone` union and class map used by every toned component. |
 
@@ -81,6 +81,7 @@ Vitest + Testing Library (`vitest.config.ts`, `vitest.setup.ts`). Not run for th
 | `src/components/basic/button.test.tsx` | `Button`, `IconButton` |
 | `src/components/basic/status-badge.test.tsx` | `Chip`, `StatusBadge` |
 | `src/components/basic/segmented-control.test.tsx` | `SegmentedControl` |
+| `src/components/basic/table.test.tsx` | `Table` scroll region (focusable and named only while it scrolls) |
 
 ## 9. Requirements traceability
 

@@ -99,7 +99,8 @@ Vitest + Testing Library (`vitest.config.ts`, `vitest.setup.ts`).
 
 | Test file | Covers |
 |---|---|
-| `src/components/app/notification-center.test.tsx` | `NotificationCenter` |
+| `src/components/app/notification-center.test.tsx` | `NotificationCenter` (incl. bell name contains the `9+` badge text, WCAG 2.5.3) |
+| `src/components/app/user-menu.test.tsx` | `UserMenu` (accessible name from content: visible name and role first, compact mode, sign out) |
 | `src/components/app/command-palette.test.tsx` | `CommandPalette` |
 | `src/components/app/wizard.test.tsx` | `Wizard` |
 | `src/components/app/approval-timeline.test.tsx` | `ApprovalTimeline (ApprovalChain)` |
@@ -144,7 +145,7 @@ Vitest + Testing Library (`vitest.config.ts`, `vitest.setup.ts`).
 ## 10. Gaps against the invariants
 
 - Session (120 s) and OTP (30 s, 6 digits) defaults are literals; registered as TD-001 – TD-003. Apps pass the rule / backend values.
-- `AppHeader`, `UserMenu`, `CommentThread`, `AiInsightCard`, `DocumentList`, `TenantSwitcher` have no tests (TD-019).
+- `AppHeader`, `CommentThread`, `AiInsightCard`, `DocumentList`, `TenantSwitcher` have no tests (TD-019).
 - Permission-aware support: `Can` / `useCan` (app-supplied `has`), `PermissionGate`, `disabled` props; `DocumentList` actions and `UserMenu` items still rely on the app omitting handlers (TD-022).
 - Invariant 8: the literal defaults listed in §5 are registered as exceptions in [TECH-DEBT.md](../../../TECH-DEBT.md) (ids in §11 and next to each literal in the code).
 - Invariant 12: permission checks are out of scope for a library; apps must gate every action that these components render.
@@ -160,5 +161,5 @@ Registered in [TECH-DEBT.md](../../../TECH-DEBT.md):
 | TD-003 | One-time code length defaults to 6 (`StepUpAuthDialog.length`, `CodeInput.length`, `OtpVerification.length`) | Open |
 | TD-004 | `DecisionPanel.commentRequired` defaults to `true` (comment required for every decision) | Open |
 | TD-005 | Microsoft sign-in button uses Microsoft's own hex colours | Accepted |
-| TD-019 | Components without dedicated tests: `Logo`, `tokens.ts`, `AppHeader`, `UserMenu`, `CommentThread`, `AiInsightCard`, `DocumentList`, `TenantSwitcher`, `ActivityFeed` / `AuditTrail`, `ChipInput`, `RoleMultiSelect`, `RuleCard` | Open |
+| TD-019 | Components without dedicated tests: `Logo`, `tokens.ts`, `AppHeader`, `CommentThread`, `AiInsightCard`, `DocumentList`, `TenantSwitcher`, `ActivityFeed` / `AuditTrail`, `ChipInput`, `RoleMultiSelect`, `RuleCard` | Open |
 | TD-022 | `UserMenu` items and `DocumentList` actions are permission-aware only by the app omitting handlers | Open |

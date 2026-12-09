@@ -21,6 +21,16 @@ const groups: SideNavGroup[] = [
 ];
 
 describe("SideNav", () => {
+  it("sets its text in theme-aware tokens that keep AA contrast on the xdark surface", () => {
+    const { rerender } = render(<SideNav groups={groups} activeHref="/" environment="UAT" />);
+    expect(screen.getByText("Workspace")).toHaveClass("text-fg-subtle");
+    expect(screen.getByText("Environment")).toHaveClass("text-fg-subtle");
+    expect(screen.getByText("UAT")).toHaveClass("text-accent-text");
+    expect(screen.getByText("UAT")).not.toHaveClass("text-accent-300");
+    rerender(<SideNav groups={groups} activeHref="/" environment="UAT" collapsed />);
+    expect(screen.getByTitle("Environment: UAT")).toHaveClass("text-accent-text");
+  });
+
   it("renders every item without a permission check", () => {
     render(<SideNav groups={groups} activeHref="/portfolio" />);
     expect(screen.getByRole("link", { name: "Portfolio" })).toHaveAttribute("aria-current", "page");

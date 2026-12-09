@@ -247,7 +247,9 @@ export function NotificationCenter({
     };
   }, [open, variant, setOpen]);
 
-  const bellLabel = unread > 0 ? `${label}, ${unread} unread` : label;
+  // The badge caps the count at "9+"; the accessible name uses the same text so it contains what is shown (WCAG 2.5.3).
+  const badgeText = unread > 9 ? "9+" : String(unread);
+  const bellLabel = unread > 0 ? `${label}, ${badgeText} unread` : label;
 
   return (
     <div ref={rootRef} className={cx("relative inline-block", className)}>
@@ -267,7 +269,7 @@ export function NotificationCenter({
             aria-hidden="true"
             className="absolute top-0.5 right-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-action px-1 font-mono text-[10px] leading-none font-bold text-on-action ring-2 ring-surface"
           >
-            {unread > 9 ? "9+" : unread}
+            {badgeText}
           </span>
         ) : null}
       </button>
