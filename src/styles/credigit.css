@@ -98,6 +98,8 @@
   --cg-bg: #FFFFFF;
   --cg-surface: #FFFFFF;
   --cg-surface-sunken: var(--cg-neutral-50);
+  /* Data tiles (cards, stat tiles): a light tint of the side-menu navy (follows the tenant's primary colour). */
+  --cg-tile: color-mix(in oklab, var(--cg-brand-primary) 7%, white);
   --cg-fg: var(--cg-brand-primary);
   --cg-fg-muted: var(--cg-brand-neutral);
   /* Text tone (captions, timestamps, keys): kept at >= 4.5:1 on surface, bg, surface-sunken and accent-tint for the
@@ -127,6 +129,7 @@
   --cg-bg: var(--cg-neutral-50);
   --cg-surface: #FFFFFF;
   --cg-surface-sunken: var(--cg-neutral-100);
+  --cg-tile: color-mix(in oklab, var(--cg-brand-primary) 7%, white);
   --cg-fg: var(--cg-brand-primary);
   --cg-fg-muted: var(--cg-brand-neutral);
   /* Text tone (captions, timestamps, keys): kept at >= 4.5:1 on surface, bg, surface-sunken and accent-tint for the
@@ -156,6 +159,7 @@
   --cg-bg: var(--cg-brand-primary);
   --cg-surface: color-mix(in oklab, var(--cg-brand-primary) 90%, white);
   --cg-surface-sunken: var(--cg-primary-700);
+  --cg-tile: var(--cg-surface);
   --cg-fg: #FFFFFF;
   /* Secondary text is white mixed into this theme's own surface, so it keeps >= 4.5:1 on the surface and on
      bg-fg/5 / bg-fg/10 overlays for any brand primary dark enough for white text (see docs/CONVENTIONS.md, contrast). */
@@ -185,6 +189,7 @@
   --cg-bg: var(--cg-primary-800);
   --cg-surface: var(--cg-brand-primary);
   --cg-surface-sunken: var(--cg-primary-900);
+  --cg-tile: var(--cg-surface);
   --cg-fg: #FFFFFF;
   /* Secondary text is white mixed into this theme's own surface, so it keeps >= 4.5:1 on the surface and on
      bg-fg/5 / bg-fg/10 overlays for any brand primary dark enough for white text (see docs/CONVENTIONS.md, contrast). */
@@ -276,6 +281,7 @@
   --color-bg: var(--cg-bg);
   --color-surface: var(--cg-surface);
   --color-surface-sunken: var(--cg-surface-sunken);
+  --color-tile: var(--cg-tile);
   --color-fg: var(--cg-fg);
   --color-fg-muted: var(--cg-fg-muted);
   --color-fg-subtle: var(--cg-fg-subtle);
