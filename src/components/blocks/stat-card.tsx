@@ -25,7 +25,7 @@ export type StatCardProps = ComponentProps<"div"> & {
   /** Extra content under the figure (sparkline, progress bar). */
   children?: ReactNode;
   /**
-   * `"bold"` (default): the emphasis colour (the side-menu navy on light themes) with white figures, also inside a
+   * `"bold"` (default): the figure tile (a quiet ink tint with a hairline border and ink figures), also inside a
    * `Card`. `"plain"`: the content-card tile.
    */
   variant?: "bold" | "plain";
@@ -47,10 +47,10 @@ const intentPill = {
 
 const directionLabel = { up: "Increase", down: "Decrease", flat: "No change" } as const;
 
-// Bold KPI tile: the figure-tile surface everywhere, with a lighter shadow when nested in a Card (data-cg-card).
+// Bold KPI tile: the figure-tile surface everywhere, flat when nested in a Card (data-cg-card).
 // Class names stay literal so the Tailwind scanner of consuming apps finds them.
 const bold = {
-  root: "figure-tile shadow-md in-[[data-cg-card]]:shadow-sm",
+  root: "figure-tile shadow-sm in-[[data-cg-card]]:shadow-none",
   muted: "text-fg-muted",
   neutralIcon: "bg-fg/10 text-fg",
 } as const;

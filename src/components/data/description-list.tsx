@@ -55,8 +55,8 @@ function ItemValue({ item, large = false }: { item: DescriptionItem; large?: boo
               "min-w-0 break-words text-fg",
               large ? "text-lg font-semibold" : "text-base font-medium",
               item.mono && "font-mono tabular-nums",
-              // Figures outside a tile get their own navy chip; inside a KeyValueGrid tile the tile already carries it.
-              item.mono && !large && !isEmpty(item.value) && "figure-tile squircle inline-block rounded-xl px-2.5 py-0.5 font-semibold",
+              // Figures outside a tile get their own figure-tile chip; inside a KeyValueGrid tile the tile already carries it.
+              item.mono && !large && !isEmpty(item.value) && "figure-tile squircle inline-block rounded-lg px-2 py-0.5 font-semibold",
             )}
           >
             {isEmpty(item.value) ? <span className="text-fg-subtle">—</span> : item.value}
@@ -100,13 +100,13 @@ export type KeyValueGridProps = Omit<ComponentProps<"dl">, "children"> & {
   items: DescriptionItem[];
   /** Columns at `lg` (2 on tablets, 1 on phones). Default 3. */
   columns?: 2 | 3 | 4;
-  /** `bold` navy figure tiles (default), `sunken` grey tiles on white or `raised` white tiles on grey. */
+  /** `bold` figure tiles (default), `sunken` grey tiles on white or `raised` white tiles on grey. */
   surface?: "bold" | "sunken" | "raised";
 };
 
 const gridCols = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-2 lg:grid-cols-3", 4: "sm:grid-cols-2 lg:grid-cols-4" } as const;
 
-const surfaceClass = { bold: "figure-tile shadow-sm", sunken: "bg-surface-sunken", raised: "bg-surface shadow-sm" } as const;
+const surfaceClass = { bold: "figure-tile", sunken: "bg-surface-sunken", raised: "bg-surface shadow-sm" } as const;
 
 /** Key facts as Bolt tiles (label above a bold value) — denser than StatCard, for record summaries. */
 export function KeyValueGrid({ items, columns = 3, surface = "bold", className, ...props }: KeyValueGridProps) {
