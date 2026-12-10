@@ -98,13 +98,16 @@
   --cg-bg: #FFFFFF;
   --cg-surface: #FFFFFF;
   --cg-surface-sunken: var(--cg-neutral-50);
-  /* Data tiles (cards, stat tiles): a tint of the side-menu navy (follows the tenant's primary colour). */
-  --cg-tile: color-mix(in oklab, var(--cg-brand-primary) 18%, white);
-  /* Text on tiles: the tile is darker than the surface, so secondary text and links take deeper tones there
-     (>= 4.5:1 on the tile for the default brand). Applied by the `tile` utility. */
-  --cg-tile-fg-muted: color-mix(in oklab, var(--cg-brand-primary) 35%, var(--cg-brand-neutral));
-  --cg-tile-fg-subtle: color-mix(in oklab, var(--cg-brand-primary) 30%, var(--cg-brand-neutral));
-  --cg-tile-link: var(--cg-accent-700);
+  /* App content canvas: a faint tint of the side-menu navy, so white content cards stand out on it
+     (secondary text and links keep >= 4.5:1 on it for the default brand). */
+  --cg-canvas: color-mix(in oklab, var(--cg-brand-primary) 5%, white);
+  /* Content cards (Card outlined / elevated): white on the canvas. KPI tiles (StatCard) take the side-menu navy
+     through the xdark theme instead. A tenant can tint tiles here; the tile-fg tones then keep text readable. */
+  --cg-canvas: var(--cg-bg);
+  --cg-tile: var(--cg-surface);
+  --cg-tile-fg-muted: var(--cg-fg-muted);
+  --cg-tile-fg-subtle: var(--cg-fg-subtle);
+  --cg-tile-link: var(--cg-link);
   --cg-fg: var(--cg-brand-primary);
   --cg-fg-muted: var(--cg-brand-neutral);
   /* Text tone (captions, timestamps, keys): kept at >= 4.5:1 on surface, bg, surface-sunken and accent-tint for the
@@ -134,12 +137,16 @@
   --cg-bg: var(--cg-neutral-50);
   --cg-surface: #FFFFFF;
   --cg-surface-sunken: var(--cg-neutral-100);
-  --cg-tile: color-mix(in oklab, var(--cg-brand-primary) 18%, white);
-  /* Text on tiles: the tile is darker than the surface, so secondary text and links take deeper tones there
-     (>= 4.5:1 on the tile for the default brand). Applied by the `tile` utility. */
-  --cg-tile-fg-muted: color-mix(in oklab, var(--cg-brand-primary) 35%, var(--cg-brand-neutral));
-  --cg-tile-fg-subtle: color-mix(in oklab, var(--cg-brand-primary) 30%, var(--cg-brand-neutral));
-  --cg-tile-link: var(--cg-accent-700);
+  /* App content canvas: a faint tint of the side-menu navy, so white content cards stand out on it
+     (secondary text and links keep >= 4.5:1 on it for the default brand). */
+  --cg-canvas: color-mix(in oklab, var(--cg-brand-primary) 5%, white);
+  /* Content cards (Card outlined / elevated): white on the canvas. KPI tiles (StatCard) take the side-menu navy
+     through the xdark theme instead. A tenant can tint tiles here; the tile-fg tones then keep text readable. */
+  --cg-canvas: var(--cg-bg);
+  --cg-tile: var(--cg-surface);
+  --cg-tile-fg-muted: var(--cg-fg-muted);
+  --cg-tile-fg-subtle: var(--cg-fg-subtle);
+  --cg-tile-link: var(--cg-link);
   --cg-fg: var(--cg-brand-primary);
   --cg-fg-muted: var(--cg-brand-neutral);
   /* Text tone (captions, timestamps, keys): kept at >= 4.5:1 on surface, bg, surface-sunken and accent-tint for the
@@ -169,6 +176,7 @@
   --cg-bg: var(--cg-brand-primary);
   --cg-surface: color-mix(in oklab, var(--cg-brand-primary) 90%, white);
   --cg-surface-sunken: var(--cg-primary-700);
+  --cg-canvas: var(--cg-bg);
   --cg-tile: var(--cg-surface);
   --cg-tile-fg-muted: var(--cg-fg-muted);
   --cg-tile-fg-subtle: var(--cg-fg-subtle);
@@ -202,6 +210,7 @@
   --cg-bg: var(--cg-primary-800);
   --cg-surface: var(--cg-brand-primary);
   --cg-surface-sunken: var(--cg-primary-900);
+  --cg-canvas: var(--cg-bg);
   --cg-tile: var(--cg-surface);
   --cg-tile-fg-muted: var(--cg-fg-muted);
   --cg-tile-fg-subtle: var(--cg-fg-subtle);
@@ -298,6 +307,7 @@
   --color-surface: var(--cg-surface);
   --color-surface-sunken: var(--cg-surface-sunken);
   --color-tile: var(--cg-tile);
+  --color-canvas: var(--cg-canvas);
   --color-fg: var(--cg-fg);
   --color-fg-muted: var(--cg-fg-muted);
   --color-fg-subtle: var(--cg-fg-subtle);
@@ -371,8 +381,8 @@
   --spacing-cell-y: var(--cg-cell-py);
 }
 
-/* Data tile surface (Card outlined / elevated, StatCard): the tile colour plus the deeper text tones that keep
-   secondary text and links readable on it. */
+/* Data tile surface (Card outlined / elevated, StatCard): the tile colour plus the text tones that keep secondary
+   text and links readable on it. */
 @utility tile {
   background-color: var(--cg-tile);
   --cg-fg-muted: var(--cg-tile-fg-muted);

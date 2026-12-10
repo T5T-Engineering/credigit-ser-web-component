@@ -61,6 +61,7 @@ export function Card({
   return (
     <Component
       href={href}
+      data-cg-card=""
       className={cx(
         "group/card squircle relative flex flex-col gap-4 overflow-hidden p-(--card-pad) text-fg",
         radiusClass[radius],

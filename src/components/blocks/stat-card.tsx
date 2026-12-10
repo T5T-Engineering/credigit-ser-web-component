@@ -24,6 +24,11 @@ export type StatCardProps = ComponentProps<"div"> & {
   tone?: BlockTone;
   /** Extra content under the figure (sparkline, progress bar). */
   children?: ReactNode;
+  /**
+   * `"bold"` (default): the emphasis colour (the side-menu navy on light themes) with white figures; inside a `Card` it
+   * falls back to plain so nested KPIs don't stack heavy blocks. `"plain"`: the content-card tile.
+   */
+  variant?: "bold" | "plain";
 };
 
 function inferDirection(delta: string): "up" | "down" | "flat" {
@@ -42,6 +47,15 @@ const intentPill = {
 
 const directionLabel = { up: "Increase", down: "Decrease", flat: "No change" } as const;
 
+// Bold KPI tile: emphasis fill, plain again inside a Card (data-cg-card), so the same classes serve both places.
+// Class names stay literal so the Tailwind scanner of consuming apps finds them.
+const bold = {
+  root: "bg-emphasis text-on-emphasis shadow-md in-[[data-cg-card]]:bg-tile in-[[data-cg-card]]:text-fg in-[[data-cg-card]]:shadow-none",
+  muted: "text-on-emphasis/75 in-[[data-cg-card]]:text-fg-muted",
+  neutralIcon: "bg-on-emphasis/10 text-on-emphasis in-[[data-cg-card]]:bg-fg/5 in-[[data-cg-card]]:text-fg",
+} as const;
+const plain = { root: "tile text-fg shadow-sm", muted: "text-fg-muted", neutralIcon: toneTile.neutral } as const;
+
 /** KPI tile with mono figure, delta and hint. */
 export function StatCard({
   label,
@@ -52,6 +66,7 @@ export function StatCard({
   hint,
   icon,
   tone = "brand",
+  variant = "bold",
   className,
   children,
   ...props
@@ -59,24 +74,25 @@ export function StatCard({
   const direction = deltaDirection ?? (delta ? inferDirection(delta) : "flat");
   const intent = deltaIntent ?? (direction === "up" ? "positive" : direction === "down" ? "negative" : "neutral");
   const DirectionIcon = direction === "up" ? ArrowUpRight : direction === "down" ? ArrowDownRight : Minus;
+  const look = variant === "bold" ? bold : plain;
 
   return (
     <div
-      className={cx("squircle flex flex-col gap-3 rounded-3xl tile p-6 text-fg", className)}
+      className={cx("squircle flex flex-col gap-3 rounded-3xl p-6", look.root, className)}
       {...props}
     >
       <div className="flex items-start justify-between gap-3">
-        <p className={cx(eyebrowText, "pt-1 text-fg-muted")}>{label}</p>
+        <p className={cx(eyebrowText, "pt-1", look.muted)}>{label}</p>
         {icon ? (
           <span
             aria-hidden="true"
-            className={cx(iconTileClass, "size-11 [&>svg]:size-5", toneTile[tone])}
+            className={cx(iconTileClass, "size-11 [&>svg]:size-5", tone === "neutral" ? look.neutralIcon : toneTile[tone])}
           >
             {icon}
           </span>
         ) : null}
       </div>
-      <p className="font-mono text-[2rem] leading-none font-semibold tracking-tight text-fg tabular-nums sm:text-[2.25rem]">{value}</p>
+      <p className="font-mono text-[2rem] leading-none font-semibold tracking-tight tabular-nums sm:text-[2.25rem]">{value}</p>
       {delta || hint ? (
         <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
           {delta ? (
@@ -91,7 +107,7 @@ export function StatCard({
               {delta}
             </span>
           ) : null}
-          {hint ? <span className="text-fg-muted">{hint}</span> : null}
+          {hint ? <span className={look.muted}>{hint}</span> : null}
         </div>
       ) : null}
       {children}
