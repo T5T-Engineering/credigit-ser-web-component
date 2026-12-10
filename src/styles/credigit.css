@@ -429,3 +429,23 @@
     }
   }
 }
+
+/* Indeterminate ProgressBar: a segment sliding along the track (work of unknown length, e.g. an upload being virus-scanned).
+   With reduced motion the segment stands still across the whole track. */
+@keyframes cg-progress-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@utility animate-progress-indeterminate {
+  animation: cg-progress-indeterminate 1.4s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    transform: none;
+    width: 100% !important;
+  }
+}
