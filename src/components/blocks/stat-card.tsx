@@ -62,7 +62,7 @@ export function StatCard({
 
   return (
     <div
-      className={cx("squircle flex flex-col gap-3 rounded-3xl bg-tile p-6 text-fg", className)}
+      className={cx("squircle flex flex-col gap-3 rounded-3xl tile p-6 text-fg", className)}
       {...props}
     >
       <div className="flex items-start justify-between gap-3">
