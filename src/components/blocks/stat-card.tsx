@@ -25,8 +25,8 @@ export type StatCardProps = ComponentProps<"div"> & {
   /** Extra content under the figure (sparkline, progress bar). */
   children?: ReactNode;
   /**
-   * `"bold"` (default): the emphasis colour (the side-menu navy on light themes) with white figures; inside a `Card` it
-   * falls back to plain so nested KPIs don't stack heavy blocks. `"plain"`: the content-card tile.
+   * `"bold"` (default): the emphasis colour (the side-menu navy on light themes) with white figures, also inside a
+   * `Card`. `"plain"`: the content-card tile.
    */
   variant?: "bold" | "plain";
 };
@@ -47,12 +47,12 @@ const intentPill = {
 
 const directionLabel = { up: "Increase", down: "Decrease", flat: "No change" } as const;
 
-// Bold KPI tile: emphasis fill, plain again inside a Card (data-cg-card), so the same classes serve both places.
+// Bold KPI tile: the figure-tile surface everywhere, with a lighter shadow when nested in a Card (data-cg-card).
 // Class names stay literal so the Tailwind scanner of consuming apps finds them.
 const bold = {
-  root: "bg-emphasis text-on-emphasis shadow-md in-[[data-cg-card]]:bg-tile in-[[data-cg-card]]:text-fg in-[[data-cg-card]]:shadow-none",
-  muted: "text-on-emphasis/75 in-[[data-cg-card]]:text-fg-muted",
-  neutralIcon: "bg-on-emphasis/10 text-on-emphasis in-[[data-cg-card]]:bg-fg/5 in-[[data-cg-card]]:text-fg",
+  root: "figure-tile shadow-md in-[[data-cg-card]]:shadow-sm",
+  muted: "text-fg-muted",
+  neutralIcon: "bg-fg/10 text-fg",
 } as const;
 const plain = { root: "tile text-fg shadow-sm", muted: "text-fg-muted", neutralIcon: toneTile.neutral } as const;
 
