@@ -52,6 +52,13 @@ describe("DescriptionList / KeyValueGrid", () => {
     render(<KeyValueGrid items={[{ label: "PD", value: "2.1%", mono: true }]} />);
     expect(screen.getByRole("term")).toHaveTextContent("PD");
     expect(screen.getByRole("definition")).toHaveTextContent("2.1%");
+    expect(screen.getByRole("definition").parentElement?.className).toContain("figure-tile");
+  });
+
+  it("DescriptionList puts mono figures in a figure tile, not plain values", () => {
+    render(<DescriptionList items={[{ label: "Exposure", value: "₦250m", mono: true }, { label: "Name", value: "Ada" }]} />);
+    expect(screen.getByText("₦250m").className).toContain("figure-tile");
+    expect(screen.getByText("Ada").className).not.toContain("figure-tile");
   });
 });
 

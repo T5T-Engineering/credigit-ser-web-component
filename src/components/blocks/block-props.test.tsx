@@ -45,17 +45,17 @@ describe("block style props", () => {
 });
 
 describe("StatCard variant", () => {
-  it("is bold (emphasis fill) by default, plain inside a Card, and plain on request", () => {
+  it("is a bold figure tile by default (also inside a Card), and plain on request", () => {
     const { rerender } = render(<StatCard data-testid="kpi" label="Active users" value="32" />);
     const bold = screen.getByTestId("kpi").className;
-    expect(bold).toContain("bg-emphasis");
-    expect(bold).toContain("in-[[data-cg-card]]:bg-tile");
+    expect(bold).toContain("figure-tile");
+    expect(bold).not.toContain("in-[[data-cg-card]]:bg-tile");
     rerender(<StatCard data-testid="kpi" label="Active users" value="32" variant="plain" />);
-    expect(screen.getByTestId("kpi").className).not.toContain("bg-emphasis");
+    expect(screen.getByTestId("kpi").className).not.toContain("figure-tile");
     expect(screen.getByTestId("kpi").className).toContain("tile");
   });
 
-  it("Card marks itself so nested KPI tiles fall back to plain", () => {
+  it("Card marks itself so nested KPI tiles can soften their shadow", () => {
     render(<Card data-testid="card">x</Card>);
     expect(screen.getByTestId("card")).toHaveAttribute("data-cg-card");
   });

@@ -101,9 +101,9 @@
   /* App content canvas: a faint tint of the side-menu navy, so white content cards stand out on it
      (secondary text and links keep >= 4.5:1 on it for the default brand). */
   --cg-canvas: color-mix(in oklab, var(--cg-brand-primary) 5%, white);
-  /* Content cards (Card outlined / elevated): white on the canvas. KPI tiles (StatCard) take the side-menu navy
-     through the xdark theme instead. A tenant can tint tiles here; the tile-fg tones then keep text readable. */
-  --cg-canvas: var(--cg-bg);
+  /* Content cards (Card outlined / elevated): white on the canvas. Figures (StatCard, KeyValueGrid, key facts, mono
+     values) sit on the side-menu navy through the `figure-tile` utility. A tenant can tint content tiles here; the
+     tile-fg tones then keep text readable. */
   --cg-tile: var(--cg-surface);
   --cg-tile-fg-muted: var(--cg-fg-muted);
   --cg-tile-fg-subtle: var(--cg-fg-subtle);
@@ -140,9 +140,9 @@
   /* App content canvas: a faint tint of the side-menu navy, so white content cards stand out on it
      (secondary text and links keep >= 4.5:1 on it for the default brand). */
   --cg-canvas: color-mix(in oklab, var(--cg-brand-primary) 5%, white);
-  /* Content cards (Card outlined / elevated): white on the canvas. KPI tiles (StatCard) take the side-menu navy
-     through the xdark theme instead. A tenant can tint tiles here; the tile-fg tones then keep text readable. */
-  --cg-canvas: var(--cg-bg);
+  /* Content cards (Card outlined / elevated): white on the canvas. Figures (StatCard, KeyValueGrid, key facts, mono
+     values) sit on the side-menu navy through the `figure-tile` utility. A tenant can tint content tiles here; the
+     tile-fg tones then keep text readable. */
   --cg-tile: var(--cg-surface);
   --cg-tile-fg-muted: var(--cg-fg-muted);
   --cg-tile-fg-subtle: var(--cg-fg-subtle);
@@ -389,6 +389,20 @@
   --cg-fg-subtle: var(--cg-tile-fg-subtle);
   --cg-link: var(--cg-tile-link);
   --cg-accent-text: var(--cg-tile-link);
+}
+
+/* Figure tile (StatCard, KeyValueGrid, EntityHeader facts, mono DescriptionList values): every rendered figure sits
+   on the emphasis colour (the side-menu navy on light themes, white on dark ones). Text tones are re-pointed at the
+   on-emphasis colour so labels, captions, links and dividers inside stay readable without per-component overrides. */
+@utility figure-tile {
+  background-color: var(--cg-emphasis);
+  color: var(--cg-on-emphasis);
+  --cg-fg: var(--cg-on-emphasis);
+  --cg-fg-muted: color-mix(in oklab, var(--cg-on-emphasis) 80%, var(--cg-emphasis));
+  --cg-fg-subtle: color-mix(in oklab, var(--cg-on-emphasis) 70%, var(--cg-emphasis));
+  --cg-link: var(--cg-on-emphasis);
+  --cg-accent-text: var(--cg-on-emphasis);
+  --cg-border: color-mix(in oklab, var(--cg-on-emphasis) 20%, var(--cg-emphasis));
 }
 
 /* Bolt-style squircle corners where the browser supports corner-shape. */
