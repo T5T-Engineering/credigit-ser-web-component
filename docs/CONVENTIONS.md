@@ -20,7 +20,7 @@ React 19.3 (function components, `ref` as a normal prop — no `forwardRef`), Ty
 ## 3. Theming rules (mandatory)
 
 - **Never hard-code colours** (no hex, no `slate-*`, `emerald-*`, `rose-*`, etc.). Only use:
-  - Semantic, theme-aware utilities: `bg-bg`, `bg-surface`, `bg-surface-sunken`, `bg-tile` (data tiles — `Card` outlined / elevated and `StatCard`: a light tint of the brand primary that echoes the side menu; plain surface on dark themes), `text-fg`, `text-fg-muted`, `text-fg-subtle`, `border-line`, `border-line-strong`, `bg-action` / `hover:bg-action-hover` / `text-on-action`, `bg-emphasis` / `hover:bg-emphasis-hover` / `text-on-emphasis`, `text-link`, `ring-focus` / `outline-focus`.
+  - Semantic, theme-aware utilities: `bg-bg`, `bg-surface`, `bg-surface-sunken`, `tile` (data tiles — `Card` outlined / elevated and `StatCard`: an 18% tint of the brand primary that echoes the side menu, with deeper secondary-text and link tones that keep >= 4.5:1 on it; plain surface on dark themes; `bg-tile` gives the colour alone), `text-fg`, `text-fg-muted`, `text-fg-subtle`, `border-line`, `border-line-strong`, `bg-action` / `hover:bg-action-hover` / `text-on-action`, `bg-emphasis` / `hover:bg-emphasis-hover` / `text-on-emphasis`, `text-link`, `ring-focus` / `outline-focus`.
   - Brand scales: `primary-50…900` (600 = brand Ink), `accent-50…900` (500 = brand Ember), `neutral-50…900` (500 = brand Slate).
   - Status: `success`, `warning`, `danger`, `info`, `*-soft` backgrounds, `*-strong` (AA text / solid fills) and `text-on-status` (provisional, not in brand kit).
   - `Tone` type and `toneStyles` live in `src/components/basic/tone.ts` — import from there; don't redefine `Tone` elsewhere.

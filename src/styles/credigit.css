@@ -98,8 +98,13 @@
   --cg-bg: #FFFFFF;
   --cg-surface: #FFFFFF;
   --cg-surface-sunken: var(--cg-neutral-50);
-  /* Data tiles (cards, stat tiles): a light tint of the side-menu navy (follows the tenant's primary colour). */
-  --cg-tile: color-mix(in oklab, var(--cg-brand-primary) 7%, white);
+  /* Data tiles (cards, stat tiles): a tint of the side-menu navy (follows the tenant's primary colour). */
+  --cg-tile: color-mix(in oklab, var(--cg-brand-primary) 18%, white);
+  /* Text on tiles: the tile is darker than the surface, so secondary text and links take deeper tones there
+     (>= 4.5:1 on the tile for the default brand). Applied by the `tile` utility. */
+  --cg-tile-fg-muted: color-mix(in oklab, var(--cg-brand-primary) 35%, var(--cg-brand-neutral));
+  --cg-tile-fg-subtle: color-mix(in oklab, var(--cg-brand-primary) 30%, var(--cg-brand-neutral));
+  --cg-tile-link: var(--cg-accent-700);
   --cg-fg: var(--cg-brand-primary);
   --cg-fg-muted: var(--cg-brand-neutral);
   /* Text tone (captions, timestamps, keys): kept at >= 4.5:1 on surface, bg, surface-sunken and accent-tint for the
@@ -129,7 +134,12 @@
   --cg-bg: var(--cg-neutral-50);
   --cg-surface: #FFFFFF;
   --cg-surface-sunken: var(--cg-neutral-100);
-  --cg-tile: color-mix(in oklab, var(--cg-brand-primary) 7%, white);
+  --cg-tile: color-mix(in oklab, var(--cg-brand-primary) 18%, white);
+  /* Text on tiles: the tile is darker than the surface, so secondary text and links take deeper tones there
+     (>= 4.5:1 on the tile for the default brand). Applied by the `tile` utility. */
+  --cg-tile-fg-muted: color-mix(in oklab, var(--cg-brand-primary) 35%, var(--cg-brand-neutral));
+  --cg-tile-fg-subtle: color-mix(in oklab, var(--cg-brand-primary) 30%, var(--cg-brand-neutral));
+  --cg-tile-link: var(--cg-accent-700);
   --cg-fg: var(--cg-brand-primary);
   --cg-fg-muted: var(--cg-brand-neutral);
   /* Text tone (captions, timestamps, keys): kept at >= 4.5:1 on surface, bg, surface-sunken and accent-tint for the
@@ -160,6 +170,9 @@
   --cg-surface: color-mix(in oklab, var(--cg-brand-primary) 90%, white);
   --cg-surface-sunken: var(--cg-primary-700);
   --cg-tile: var(--cg-surface);
+  --cg-tile-fg-muted: var(--cg-fg-muted);
+  --cg-tile-fg-subtle: var(--cg-fg-subtle);
+  --cg-tile-link: var(--cg-link);
   --cg-fg: #FFFFFF;
   /* Secondary text is white mixed into this theme's own surface, so it keeps >= 4.5:1 on the surface and on
      bg-fg/5 / bg-fg/10 overlays for any brand primary dark enough for white text (see docs/CONVENTIONS.md, contrast). */
@@ -190,6 +203,9 @@
   --cg-surface: var(--cg-brand-primary);
   --cg-surface-sunken: var(--cg-primary-900);
   --cg-tile: var(--cg-surface);
+  --cg-tile-fg-muted: var(--cg-fg-muted);
+  --cg-tile-fg-subtle: var(--cg-fg-subtle);
+  --cg-tile-link: var(--cg-link);
   --cg-fg: #FFFFFF;
   /* Secondary text is white mixed into this theme's own surface, so it keeps >= 4.5:1 on the surface and on
      bg-fg/5 / bg-fg/10 overlays for any brand primary dark enough for white text (see docs/CONVENTIONS.md, contrast). */
@@ -353,6 +369,16 @@
   --spacing-control-md: var(--cg-control-h-md);
   --spacing-control-lg: var(--cg-control-h-lg);
   --spacing-cell-y: var(--cg-cell-py);
+}
+
+/* Data tile surface (Card outlined / elevated, StatCard): the tile colour plus the deeper text tones that keep
+   secondary text and links readable on it. */
+@utility tile {
+  background-color: var(--cg-tile);
+  --cg-fg-muted: var(--cg-tile-fg-muted);
+  --cg-fg-subtle: var(--cg-tile-fg-subtle);
+  --cg-link: var(--cg-tile-link);
+  --cg-accent-text: var(--cg-tile-link);
 }
 
 /* Bolt-style squircle corners where the browser supports corner-shape. */
