@@ -31,8 +31,8 @@ const radiusClass: Record<NonNullable<CardProps["radius"]>, string> = {
 
 const variantClass: Record<NonNullable<CardProps["variant"]>, string> = {
   // Bolt: hairline ring instead of a stroke; elevated lifts softly; filled is the grey panel.
-  outlined: "bg-tile shadow-sm",
-  elevated: "bg-tile shadow-md",
+  outlined: "tile shadow-sm",
+  elevated: "tile shadow-md",
   filled: "bg-surface-sunken",
 };
 
@@ -61,6 +61,7 @@ export function Card({
   return (
     <Component
       href={href}
+      data-cg-card=""
       className={cx(
         "group/card squircle relative flex flex-col gap-4 overflow-hidden p-(--card-pad) text-fg",
         radiusClass[radius],

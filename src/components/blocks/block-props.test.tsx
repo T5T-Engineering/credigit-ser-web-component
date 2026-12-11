@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { Alert } from "./alert";
 import { Card, CardDescription, CardHeader, CardTitle } from "./card";
 import { Hero } from "./hero";
+import { StatCard } from "./stat-card";
 import { Teaser } from "./teaser";
 
 describe("block style props", () => {
@@ -40,6 +41,23 @@ describe("block style props", () => {
       </div>,
     );
     expect(screen.getByRole("status")).not.toHaveAttribute("data-cg-theme");
+  });
+});
+
+describe("StatCard variant", () => {
+  it("is a bold figure tile by default (also inside a Card), and plain on request", () => {
+    const { rerender } = render(<StatCard data-testid="kpi" label="Active users" value="32" />);
+    const bold = screen.getByTestId("kpi").className;
+    expect(bold).toContain("figure-tile");
+    expect(bold).not.toContain("in-[[data-cg-card]]:bg-tile");
+    rerender(<StatCard data-testid="kpi" label="Active users" value="32" variant="plain" />);
+    expect(screen.getByTestId("kpi").className).not.toContain("figure-tile");
+    expect(screen.getByTestId("kpi").className).toContain("tile");
+  });
+
+  it("Card marks itself so nested KPI tiles can soften their shadow", () => {
+    render(<Card data-testid="card">x</Card>);
+    expect(screen.getByTestId("card")).toHaveAttribute("data-cg-card");
   });
 });
 

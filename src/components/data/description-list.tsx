@@ -50,7 +50,15 @@ function ItemValue({ item, large = false }: { item: DescriptionItem; large?: boo
         {item.status ? (
           <StatusBadge status={item.status} tones={item.statusTones} />
         ) : (
-          <span className={cx("min-w-0 break-words text-fg", large ? "text-lg font-semibold" : "text-base font-medium", item.mono && "font-mono tabular-nums")}>
+          <span
+            className={cx(
+              "min-w-0 break-words text-fg",
+              large ? "text-lg font-semibold" : "text-base font-medium",
+              item.mono && "font-mono tabular-nums",
+              // Figures outside a tile get their own figure-tile chip; inside a KeyValueGrid tile the tile already carries it.
+              item.mono && !large && !isEmpty(item.value) && "figure-tile squircle inline-block rounded-lg px-2 py-0.5 font-semibold",
+            )}
+          >
             {isEmpty(item.value) ? <span className="text-fg-subtle">—</span> : item.value}
           </span>
         )}
@@ -92,14 +100,16 @@ export type KeyValueGridProps = Omit<ComponentProps<"dl">, "children"> & {
   items: DescriptionItem[];
   /** Columns at `lg` (2 on tablets, 1 on phones). Default 3. */
   columns?: 2 | 3 | 4;
-  /** `sunken` grey tiles on white (default) or `raised` white tiles on grey. */
-  surface?: "sunken" | "raised";
+  /** `bold` figure tiles (default), `sunken` grey tiles on white or `raised` white tiles on grey. */
+  surface?: "bold" | "sunken" | "raised";
 };
 
 const gridCols = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-2 lg:grid-cols-3", 4: "sm:grid-cols-2 lg:grid-cols-4" } as const;
 
-/** Key facts as Bolt grey tiles (label above a bold value) — denser than StatCard, for record summaries. */
-export function KeyValueGrid({ items, columns = 3, surface = "sunken", className, ...props }: KeyValueGridProps) {
+const surfaceClass = { bold: "figure-tile", sunken: "bg-surface-sunken", raised: "bg-surface shadow-sm" } as const;
+
+/** Key facts as Bolt tiles (label above a bold value) — denser than StatCard, for record summaries. */
+export function KeyValueGrid({ items, columns = 3, surface = "bold", className, ...props }: KeyValueGridProps) {
   return (
     <dl className={cx("m-0 grid grid-cols-1 gap-3", gridCols[columns], className)} {...props}>
       {items.map((item, i) => (
@@ -107,7 +117,7 @@ export function KeyValueGrid({ items, columns = 3, surface = "sunken", className
           key={i}
           className={cx(
             "squircle flex min-w-0 flex-col gap-1.5 rounded-2xl px-4 py-3",
-            surface === "raised" ? "bg-surface shadow-sm" : "bg-surface-sunken",
+            surfaceClass[surface],
             item.span === 2 && "sm:col-span-2",
           )}
         >

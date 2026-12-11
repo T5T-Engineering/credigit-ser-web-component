@@ -94,9 +94,9 @@ export function EntityHeader({
         {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
       </div>
       {facts && facts.length > 0 ? (
-        <dl className="squircle m-0 flex flex-wrap gap-x-8 gap-y-3 rounded-3xl bg-surface-sunken px-5 py-4">
+        <dl className="m-0 flex flex-wrap gap-3">
           {facts.map((fact, i) => (
-            <div key={i} className="flex min-w-0 flex-col gap-0.5">
+            <div key={i} className="figure-tile squircle flex min-w-0 flex-col gap-0.5 rounded-2xl px-4 py-3">
               <dt className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-fg-muted">{fact.label}</dt>
               <dd className={cx("m-0 text-base font-semibold text-fg", fact.mono && "font-mono tabular-nums")}>{fact.value}</dd>
             </div>

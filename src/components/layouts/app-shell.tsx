@@ -140,7 +140,7 @@ export function AppShell({
         <div className="h-full">{typeof sidebar === "function" ? sidebar({ collapsed: railCollapsed }) : sidebar}</div>
       </div>
 
-      <div className={cx("flex min-h-screen flex-col print:block print:min-h-0 print:pl-0!", railCollapsed ? "lg:pl-16" : "lg:pl-64")}>
+      <div className={cx("flex min-h-screen flex-col bg-canvas print:block print:bg-transparent print:min-h-0 print:pl-0!", railCollapsed ? "lg:pl-16" : "lg:pl-64")}>
         <header className="sticky top-0 z-30 print:hidden flex h-16 items-center gap-3 border-b border-line/60 bg-surface/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
           <button
             ref={buttonRef}

@@ -30,6 +30,11 @@ export type StatCardProps = Omit<ComponentProps<"div">, "onClick"> & {
   linkComponent?: ElementType;
   /** Makes the whole card a button (e.g. to open a drill-down). Ignored when `href` is set. */
   onClick?: MouseEventHandler<HTMLButtonElement>;
+  /**
+   * `"bold"` (default): the figure tile (a quiet ink tint with a hairline border and ink figures), also inside a
+   * `Card`. `"plain"`: the content-card tile.
+   */
+  variant?: "bold" | "plain";
 };
 
 function inferDirection(delta: string): "up" | "down" | "flat" {
@@ -48,6 +53,15 @@ const intentPill = {
 
 const directionLabel = { up: "Increase", down: "Decrease", flat: "No change" } as const;
 
+// Bold KPI tile: the figure-tile surface everywhere, flat when nested in a Card (data-cg-card).
+// Class names stay literal so the Tailwind scanner of consuming apps finds them.
+const bold = {
+  root: "figure-tile shadow-sm in-[[data-cg-card]]:shadow-none",
+  muted: "text-fg-muted",
+  neutralIcon: "bg-fg/10 text-fg",
+} as const;
+const plain = { root: "tile text-fg shadow-sm", muted: "text-fg-muted", neutralIcon: toneTile.neutral } as const;
+
 /** KPI tile with mono figure, delta and hint. */
 export function StatCard({
   label,
@@ -58,6 +72,7 @@ export function StatCard({
   hint,
   icon,
   tone = "brand",
+  variant = "bold",
   className,
   children,
   href,
@@ -68,6 +83,7 @@ export function StatCard({
   const direction = deltaDirection ?? (delta ? inferDirection(delta) : "flat");
   const intent = deltaIntent ?? (direction === "up" ? "positive" : direction === "down" ? "negative" : "neutral");
   const DirectionIcon = direction === "up" ? ArrowUpRight : direction === "down" ? ArrowDownRight : Minus;
+  const look = variant === "bold" ? bold : plain;
   const interactive = href !== undefined || onClick !== undefined;
   const Link = linkComponent ?? "a";
   // A stretched link / button over the card keeps the card's block markup valid (no <p> inside <a> or <button>).
@@ -82,7 +98,8 @@ export function StatCard({
   return (
     <div
       className={cx(
-        "squircle flex flex-col gap-3 rounded-3xl bg-tile p-6 text-fg",
+        "squircle flex flex-col gap-3 rounded-3xl p-6",
+        look.root,
         interactive && "relative transition-shadow duration-150 ease-bolt hover:shadow-md",
         className,
       )}
@@ -98,17 +115,17 @@ export function StatCard({
         </button>
       ) : null}
       <div className="flex items-start justify-between gap-3">
-        <p className={cx(eyebrowText, "pt-1 text-fg-muted")}>{label}</p>
+        <p className={cx(eyebrowText, "pt-1", look.muted)}>{label}</p>
         {icon ? (
           <span
             aria-hidden="true"
-            className={cx(iconTileClass, "size-11 [&>svg]:size-5", toneTile[tone])}
+            className={cx(iconTileClass, "size-11 [&>svg]:size-5", tone === "neutral" ? look.neutralIcon : toneTile[tone])}
           >
             {icon}
           </span>
         ) : null}
       </div>
-      <p className="font-mono text-[2rem] leading-none font-semibold tracking-tight text-fg tabular-nums sm:text-[2.25rem]">{value}</p>
+      <p className="font-mono text-[2rem] leading-none font-semibold tracking-tight tabular-nums sm:text-[2.25rem]">{value}</p>
       {delta || hint ? (
         <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
           {delta ? (
@@ -123,7 +140,7 @@ export function StatCard({
               {delta}
             </span>
           ) : null}
-          {hint ? <span className="text-fg-muted">{hint}</span> : null}
+          {hint ? <span className={look.muted}>{hint}</span> : null}
         </div>
       ) : null}
       {children}
