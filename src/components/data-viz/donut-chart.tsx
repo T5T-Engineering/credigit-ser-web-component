@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, KeyboardEvent, ReactNode } from "react";
 
 import { cx } from "../../utils/cx";
 import { defaultFormatter, legendDotClass, round, seriesColor, trackColor, type ChartTone } from "./chart-utils";
@@ -13,6 +13,11 @@ export type DonutChartProps = Omit<ComponentProps<"figure">, "children"> & {
   centerValue?: ReactNode;
   showLegend?: boolean;
   valueFormatter?: (value: number) => string;
+  /**
+   * Makes segments clickable (e.g. to drill down into a slice). Legend entries become the buttons; the arcs respond
+   * to the pointer too. Without a legend the arcs themselves are the focusable buttons.
+   */
+  onSegmentClick?: (segment: DonutSegment, index: number) => void;
   /** Accessible name. */
   label?: string;
 };
@@ -28,6 +33,7 @@ export function DonutChart({
   centerValue,
   showLegend = true,
   valueFormatter = defaultFormatter,
+  onSegmentClick,
   label = "Donut chart",
   className,
   ...props
@@ -46,11 +52,15 @@ export function DonutChart({
   });
   const pct = (n: number) => `${Math.round(n * 1000) / 10}%`;
   const summary = arcs.map((a) => `${a.label}: ${valueFormatter(a.value)} (${pct(a.share)})`).join(", ");
+  const nameOf = (a: (typeof arcs)[number]) => `${a.label}: ${valueFormatter(a.value)} (${pct(a.share)})`;
+  // Keyboard and screen-reader users reach segments through the legend buttons; without a legend, through the arcs.
+  const arcButtons = !!onSegmentClick && !showLegend;
+  const arcClick = (i: number) => onSegmentClick?.(segments[i]!, i);
 
   return (
     <figure className={cx("m-0 flex w-full flex-col items-center gap-5 sm:flex-row sm:items-center", className)} {...props}>
       <div className="relative w-full max-w-56 shrink-0">
-        <svg viewBox="0 0 120 120" width="100%" role="img" aria-label={`${label}. ${summary}`} className="block h-auto">
+        <svg viewBox="0 0 120 120" width="100%" role={arcButtons ? "group" : "img"} aria-label={`${label}. ${summary}`} className="block h-auto">
           <title>{`${label}. ${summary}`}</title>
           <circle cx="60" cy="60" r={R} fill="none" style={{ stroke: trackColor }} strokeWidth={STROKE} />
           <g transform="rotate(-90 60 60)">
@@ -67,9 +77,26 @@ export function DonutChart({
                   strokeLinecap={multi ? "round" : "butt"}
                   strokeDasharray={`${round(Math.max(a.len - gap - cap, 0.01))} ${round(C)}`}
                   strokeDashoffset={round(-(a.offset + (gap + cap) / 2))}
-                  className="transition-opacity hover:opacity-80"
+                  className={cx(
+                    "transition-opacity hover:opacity-80",
+                    onSegmentClick && "cursor-pointer focus-visible:opacity-80 focus-visible:outline-2 focus-visible:outline-focus",
+                  )}
+                  onClick={onSegmentClick ? () => arcClick(i) : undefined}
+                  {...(arcButtons
+                    ? {
+                        role: "button",
+                        tabIndex: 0,
+                        "aria-label": nameOf(a),
+                        onKeyDown: (e: KeyboardEvent<SVGCircleElement>) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            arcClick(i);
+                          }
+                        },
+                      }
+                    : {})}
                 >
-                  <title>{`${a.label}: ${valueFormatter(a.value)} (${pct(a.share)})`}</title>
+                  <title>{nameOf(a)}</title>
                 </circle>
               ) : null,
             )}
@@ -87,15 +114,37 @@ export function DonutChart({
         )}
       </div>
       {showLegend && (
-        <ul className="m-0 flex w-full list-none flex-col gap-1.5 p-0" aria-hidden="true">
-          {arcs.map((a, i) => (
-            <li key={`${a.label}-${i}`} className="squircle flex h-10 items-center gap-3 rounded-full bg-fg/5 px-4 text-sm">
-              <span className={legendDotClass} style={{ backgroundColor: a.color }} />
-              <span className="min-w-0 flex-1 truncate font-medium text-fg">{a.label}</span>
-              <span className="font-mono text-sm font-medium text-fg tabular-nums">{valueFormatter(a.value)}</span>
-              <span className="w-12 text-right font-mono text-xs text-fg-muted tabular-nums">{pct(a.share)}</span>
-            </li>
-          ))}
+        <ul className="m-0 flex w-full list-none flex-col gap-1.5 p-0" aria-hidden={onSegmentClick ? undefined : "true"} aria-label={onSegmentClick ? label : undefined}>
+          {arcs.map((a, i) => {
+            const entry = (
+              <>
+                <span aria-hidden="true" className={legendDotClass} style={{ backgroundColor: a.color }} />
+                <span className="min-w-0 flex-1 truncate text-left font-medium text-fg">{a.label}</span>
+                <span className="font-mono text-sm font-medium text-fg tabular-nums">{valueFormatter(a.value)}</span>
+                <span className="w-12 text-right font-mono text-xs text-fg-muted tabular-nums">{pct(a.share)}</span>
+              </>
+            );
+            const pill = "squircle flex h-10 items-center gap-3 rounded-full bg-fg/5 px-4 text-sm";
+            return onSegmentClick ? (
+              <li key={`${a.label}-${i}`}>
+                <button
+                  type="button"
+                  aria-label={nameOf(a)}
+                  onClick={() => onSegmentClick(segments[i]!, i)}
+                  className={cx(
+                    pill,
+                    "w-full cursor-pointer transition-[background-color] duration-150 ease-bolt hover:bg-fg/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                  )}
+                >
+                  {entry}
+                </button>
+              </li>
+            ) : (
+              <li key={`${a.label}-${i}`} className={pill}>
+                {entry}
+              </li>
+            );
+          })}
         </ul>
       )}
     </figure>

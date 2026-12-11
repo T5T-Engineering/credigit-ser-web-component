@@ -18,8 +18,11 @@ import {
   type YDomain,
 } from "./chart-utils";
 
+/** One point of an area series. */
+export type AreaPoint = { x: string; y: number };
+
 /** One area series. Points share the x categories of the first series (matched by index). */
-export type AreaSeries = { name: string; points: { x: string; y: number }[]; tone?: ChartTone };
+export type AreaSeries = { name: string; points: AreaPoint[]; tone?: ChartTone };
 
 /** Props for {@link AreaChart}. */
 export type AreaChartProps = Omit<ComponentProps<"figure">, "children"> & {
@@ -35,6 +38,8 @@ export type AreaChartProps = Omit<ComponentProps<"figure">, "children"> & {
   referenceLines?: ChartReferenceLine[];
   /** Pill legend. Default: shown when there is more than one series. */
   showLegend?: boolean;
+  /** Draws a marker button on every point (e.g. to drill down into one month). */
+  onPointClick?: (point: AreaPoint, seriesIndex: number, pointIndex: number) => void;
   /** Accessible name. */
   label?: string;
 };
@@ -48,6 +53,7 @@ export function AreaChart({
   yDomain,
   referenceLines = [],
   showLegend,
+  onPointClick,
   label = "Area chart",
   className,
   ...props
@@ -84,7 +90,7 @@ export function AreaChart({
 
   return (
     <figure className={cx("m-0 w-full", className)} {...props}>
-      <div role="img" aria-label={`${label}. ${summary}`}>
+      <div role={onPointClick ? "group" : "img"} aria-label={`${label}. ${summary}`}>
         <div className="flex gap-2">
           <div className="relative w-12 shrink-0" style={{ height }} aria-hidden="true">
             {ticks.map((t) => (
@@ -126,6 +132,29 @@ export function AreaChart({
               ))}
             </svg>
             <ReferenceLineOverlay lines={referenceLines} topPct={yAt} height={height} />
+            {onPointClick && (
+              <div className="absolute inset-x-0 top-0" style={{ height }}>
+                {bands.map((b, si) =>
+                  series[si]!.points.slice(0, n).map((p, pi) => (
+                    <button
+                      key={`${b.name}-${pi}`}
+                      type="button"
+                      aria-label={`${b.name}, ${p.x}: ${yFormatter(p.y)}`}
+                      title={`${b.name}, ${p.x}: ${yFormatter(p.y)}`}
+                      onClick={() => onPointClick(p, si, pi)}
+                      className="group absolute grid size-6 -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-focus"
+                      style={{ left: `${xAt(pi)}%`, top: `${yAt(b.tops[pi] ?? 0)}%` }}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="size-2.5 rounded-full border-2 bg-surface transition-transform duration-150 ease-bolt group-hover:scale-150 group-focus-visible:scale-150"
+                        style={{ borderColor: b.color }}
+                      />
+                    </button>
+                  )),
+                )}
+              </div>
+            )}
             <div className="relative mt-2.5 h-4" aria-hidden="true">
               {categories.map((c, i) =>
                 i % step === 0 || i === n - 1 ? (
