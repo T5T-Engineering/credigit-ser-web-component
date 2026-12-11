@@ -119,8 +119,8 @@ export function DonutChart({
             const entry = (
               <>
                 <span aria-hidden="true" className={legendDotClass} style={{ backgroundColor: a.color }} />
-                <span className="min-w-0 flex-1 truncate text-left font-medium text-fg">{a.label}</span>
-                <span className="font-mono text-sm font-medium text-fg tabular-nums">{valueFormatter(a.value)}</span>
+                <span className="min-w-0 flex-1 truncate text-left font-medium text-fg">{a.label}</span>{" "}
+                <span className="font-mono text-sm font-medium text-fg tabular-nums">{valueFormatter(a.value)}</span>{" "}
                 <span className="w-12 text-right font-mono text-xs text-fg-muted tabular-nums">{pct(a.share)}</span>
               </>
             );
@@ -129,7 +129,7 @@ export function DonutChart({
               <li key={`${a.label}-${i}`}>
                 <button
                   type="button"
-                  aria-label={nameOf(a)}
+                  // Named by its visible label, value and share (WCAG 2.5.3 label in name).
                   onClick={() => onSegmentClick(segments[i]!, i)}
                   className={cx(
                     pill,
