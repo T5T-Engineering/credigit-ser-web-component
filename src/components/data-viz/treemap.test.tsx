@@ -68,7 +68,14 @@ describe("Treemap", () => {
   it("calls onItemClick from tile buttons", async () => {
     const onItemClick = vi.fn();
     render(<Treemap items={items} onItemClick={onItemClick} />);
-    await userEvent.click(screen.getByRole("button", { name: /^Trade:/ }));
+    await userEvent.click(screen.getByRole("button", { name: /^Trade 400/ }));
     expect(onItemClick).toHaveBeenCalledWith(items[2], 2);
+  });
+
+  it("names roomy tile buttons by their visible text (label in name)", () => {
+    render(<Treemap items={items} onItemClick={() => {}} />);
+    const tile = screen.getByRole("button", { name: /^Oil and gas 600/ });
+    expect(tile).not.toHaveAttribute("aria-label");
+    expect(tile.textContent).toMatch(/Oil and gas\s+600\s+27\.3%/);
   });
 });
