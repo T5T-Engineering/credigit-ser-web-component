@@ -21,8 +21,8 @@ export type DrawerProps = Omit<ComponentProps<"dialog">, "open" | "title"> & {
   footer?: ReactNode;
   /** Edge to slide from. Default `"end"`. */
   side?: "start" | "end";
-  /** Panel width. Default `"medium"`. */
-  size?: "small" | "medium" | "large";
+  /** Panel width. Default `"medium"`. `"xlarge"` (80rem, full width on smaller screens) fits wide tables without sideways scrolling. */
+  size?: "small" | "medium" | "large" | "xlarge";
   /** Close on backdrop click. Default true. */
   closeOnBackdrop?: boolean;
   /** Accessible label for the close button. Default "Close". */
@@ -33,6 +33,7 @@ const sizeClass = {
   small: "max-w-sm",
   medium: "max-w-md",
   large: "max-w-2xl",
+  xlarge: "max-w-7xl",
 } as const;
 
 /** Side panel dialog built on native `<dialog>` (same behaviour as `Modal`). */
