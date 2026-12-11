@@ -16,9 +16,14 @@ export type BarChartProps = Omit<ComponentProps<"figure">, "children"> & {
   valueFormatter?: (value: number) => string;
   /** Print values on/next to bars. Default true for horizontal, false for vertical. */
   showValues?: boolean;
+  /** Makes each bar (its whole column or row) a button, e.g. to drill down into what makes up the figure. */
+  onBarClick?: (datum: BarDatum, index: number) => void;
   /** Accessible name. */
   label?: string;
 };
+
+const clickableClass =
+  "cursor-pointer rounded-xl transition-[background-color] duration-150 ease-bolt hover:bg-fg/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 /** Bar chart (vertical columns or horizontal bars) with Bolt-style rounded bars on a soft grid; HTML marks keep corners and labels crisp at any width. */
 export function BarChart({
@@ -28,6 +33,7 @@ export function BarChart({
   orientation = "vertical",
   valueFormatter = defaultFormatter,
   showValues,
+  onBarClick,
   label = "Bar chart",
   className,
   ...props
@@ -37,6 +43,9 @@ export function BarChart({
   const n = Math.max(data.length, 1);
   const values = showValues ?? orientation === "horizontal";
   const summary = data.map((d) => `${d.label}: ${valueFormatter(d.value)}`).join(", ");
+  const nameOf = (d: BarDatum) => d.caption ?? `${d.label}: ${valueFormatter(d.value)}`;
+  // Clickable charts are a group of buttons; static charts stay one image with a text summary.
+  const rootRole = onBarClick ? "group" : "img";
 
   // Clipped wrapper: an sr-only <table> alone can widen narrow pages.
   const table = (
@@ -64,11 +73,16 @@ export function BarChart({
   if (orientation === "horizontal") {
     return (
       <figure className={cx("m-0 w-full", className)} {...props}>
-        <div role="img" aria-label={`${label}. ${summary}`} className="flex flex-col gap-3.5">
+        <div role={rootRole} aria-label={`${label}. ${summary}`} className="flex flex-col gap-3.5">
           {data.map((d, i) => {
             const pct = max > 0 ? Math.max(0, (d.value / max) * 100) : 0;
+            const Row = onBarClick ? "button" : "div";
             return (
-              <div key={`${d.label}-${i}`} className="grid grid-cols-[minmax(0,8rem)_1fr_auto] items-center gap-3">
+              <Row
+                key={`${d.label}-${i}`}
+                {...(onBarClick ? { type: "button" as const, "aria-label": nameOf(d), onClick: () => onBarClick(d, i) } : {})}
+                className={cx("grid w-full grid-cols-[minmax(0,8rem)_1fr_auto] items-center gap-3 text-left", onBarClick && cx(clickableClass, "-mx-2 px-2 py-1"))}
+              >
                 <span className="truncate text-sm font-medium text-fg" title={d.label}>
                   {d.label}
                 </span>
@@ -80,7 +94,7 @@ export function BarChart({
                   />
                 </div>
                 {values && <span className="min-w-[4ch] text-right font-mono text-sm font-medium text-fg tabular-nums">{valueFormatter(d.value)}</span>}
-              </div>
+              </Row>
             );
           })}
         </div>
@@ -92,7 +106,7 @@ export function BarChart({
   const cols = { gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` };
   return (
     <figure className={cx("m-0 w-full", className)} {...props}>
-      <div role="img" aria-label={`${label}. ${summary}`}>
+      <div role={rootRole} aria-label={`${label}. ${summary}`}>
         {values && (
           <div className="mb-1.5 grid" style={cols} aria-hidden="true">
             {data.map((d, i) => (
@@ -103,24 +117,38 @@ export function BarChart({
           </div>
         )}
         {/* Bars are HTML so their rounded (pill) tops never distort as the chart stretches. */}
-        <div className="relative w-full" style={{ height }} aria-hidden="true">
+        <div className="relative w-full" style={{ height }} aria-hidden={onBarClick ? undefined : "true"}>
           {[0, 25, 50, 75].map((y) => (
-            <span key={y} className="absolute inset-x-0 h-px" style={{ top: `${y}%`, backgroundColor: gridColor }} />
+            <span key={y} aria-hidden="true" className="absolute inset-x-0 h-px" style={{ top: `${y}%`, backgroundColor: gridColor }} />
           ))}
-          <span className="absolute inset-x-0 bottom-0 h-px" style={{ backgroundColor: baselineColor }} />
+          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px" style={{ backgroundColor: baselineColor }} />
           <div className="absolute inset-0 grid" style={cols}>
             {data.map((d, i) => {
               const h = max > 0 ? Math.max((Math.max(d.value, 0) / max) * 100, d.value > 0 ? 1.5 : 0) : 0;
-              return (
+              const bar = h > 0 && (
+                <div
+                  aria-hidden="true"
+                  title={nameOf(d)}
+                  data-value={d.value}
+                  className="w-full max-w-14 rounded-t-xl rounded-b-sm transition-[height,opacity] duration-500 ease-bolt hover:opacity-85"
+                  style={{ height: `${h}%`, minHeight: "0.5rem", backgroundColor: color }}
+                />
+              );
+              // The whole column is the button, so short bars stay easy to hit.
+              return onBarClick ? (
+                <button
+                  key={`${d.label}-${i}`}
+                  type="button"
+                  aria-label={nameOf(d)}
+                  title={nameOf(d)}
+                  onClick={() => onBarClick(d, i)}
+                  className={cx("flex h-full items-end justify-center px-[18%]", clickableClass)}
+                >
+                  {bar}
+                </button>
+              ) : (
                 <div key={`${d.label}-${i}`} className="flex h-full items-end justify-center px-[18%]">
-                  {h > 0 && (
-                    <div
-                      title={d.caption ?? `${d.label}: ${valueFormatter(d.value)}`}
-                      data-value={d.value}
-                      className="w-full max-w-14 rounded-t-xl rounded-b-sm transition-[height,opacity] duration-500 ease-bolt hover:opacity-85"
-                      style={{ height: `${h}%`, minHeight: "0.5rem", backgroundColor: color }}
-                    />
-                  )}
+                  {bar}
                 </div>
               );
             })}

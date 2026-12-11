@@ -168,7 +168,7 @@ function Gallery() {
             <StatCard label="Portfolio at risk" value="4.2%" delta="-0.3pp" hint="vs last month" />
             <StatCard label="Applications" value="1,284" delta="+12%" />
             <StatCard label="Avg. turnaround" value="3.1 days" delta="-0.8" deltaIntent="positive" />
-            <StatCard label="ECL coverage" value="2.7%" delta="0.0" deltaDirection="flat" />
+            <StatCard label="ECL coverage" value="2.7%" delta="0.0" deltaDirection="flat" onClick={() => toast({ title: "Drill down: ECL coverage" })} />
           </Grid>
           <Grid columns={3} gap="medium">
             <Teaser icon={<Landmark />} title="Credit origination" description="Capture, analyse and decide on applications." href="#" cta="Learn more" />
@@ -241,9 +241,9 @@ function Gallery() {
         <Stack gap="large">
           <SectionHeader eyebrow="Data viz" title="Charts follow the brand" />
           <Grid columns={3} gap="medium">
-            <Card padding="medium"><BarChart data={[{ label: "Q1", value: 40 }, { label: "Q2", value: 55 }, { label: "Q3", value: 48 }, { label: "Q4", value: 70 }]} /></Card>
+            <Card padding="medium"><BarChart data={[{ label: "Q1", value: 40 }, { label: "Q2", value: 55 }, { label: "Q3", value: 48 }, { label: "Q4", value: 70 }]} onBarClick={(d) => toast({ title: `Drill down: ${d.label}` })} /></Card>
             <Card padding="medium"><LineChart series={[{ name: "NPL ratio", points: [{ x: "Jan", y: 5.1 }, { x: "Feb", y: 4.8 }, { x: "Mar", y: 4.6 }, { x: "Apr", y: 4.2 }] }]} /></Card>
-            <Card padding="medium"><DonutChart segments={[{ label: "Stage 1", value: 82 }, { label: "Stage 2", value: 13 }, { label: "Stage 3", value: 5 }]} centerLabel="Loans" centerValue="100%" /></Card>
+            <Card padding="medium"><DonutChart segments={[{ label: "Stage 1", value: 82 }, { label: "Stage 2", value: 13 }, { label: "Stage 3", value: 5 }]} centerLabel="Loans" centerValue="100%" onSegmentClick={(s) => toast({ title: `Drill down: ${s.label}` })} /></Card>
             <Card padding="medium"><Gauge value={68} label="Capital adequacy headroom" /></Card>
             <Card padding="medium">
               <Stack gap="small">

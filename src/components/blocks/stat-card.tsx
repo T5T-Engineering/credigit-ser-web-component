@@ -1,11 +1,11 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, ElementType, MouseEventHandler, ReactNode } from "react";
 import { ArrowDownRight, ArrowUpRight, Minus } from "lucide-react";
 
 import { cx } from "../../utils/cx";
 import { eyebrowText, iconTileClass, toneStrongText, toneTile, type BlockTone } from "./block-utils";
 
 /** Props for `StatCard`. */
-export type StatCardProps = ComponentProps<"div"> & {
+export type StatCardProps = Omit<ComponentProps<"div">, "onClick"> & {
   /** KPI name. */
   label: ReactNode;
   /** Pre-formatted figure, e.g. "₦4.2bn" or "3.8%". Rendered with tabular figures. */
@@ -24,6 +24,12 @@ export type StatCardProps = ComponentProps<"div"> & {
   tone?: BlockTone;
   /** Extra content under the figure (sparkline, progress bar). */
   children?: ReactNode;
+  /** Makes the whole card a link (e.g. to the list behind the figure). */
+  href?: string;
+  /** Router link component used with `href`. Default `<a>`. */
+  linkComponent?: ElementType;
+  /** Makes the whole card a button (e.g. to open a drill-down). Ignored when `href` is set. */
+  onClick?: MouseEventHandler<HTMLButtonElement>;
 };
 
 function inferDirection(delta: string): "up" | "down" | "flat" {
@@ -54,17 +60,43 @@ export function StatCard({
   tone = "brand",
   className,
   children,
+  href,
+  linkComponent,
+  onClick,
   ...props
 }: StatCardProps) {
   const direction = deltaDirection ?? (delta ? inferDirection(delta) : "flat");
   const intent = deltaIntent ?? (direction === "up" ? "positive" : direction === "down" ? "negative" : "neutral");
   const DirectionIcon = direction === "up" ? ArrowUpRight : direction === "down" ? ArrowDownRight : Minus;
+  const interactive = href !== undefined || onClick !== undefined;
+  const Link = linkComponent ?? "a";
+  // A stretched link / button over the card keeps the card's block markup valid (no <p> inside <a> or <button>).
+  const actionClass =
+    "absolute inset-0 z-10 cursor-pointer rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
+  const actionName = (
+    <span className="sr-only">
+      {label}: {value}
+    </span>
+  );
 
   return (
     <div
-      className={cx("squircle flex flex-col gap-3 rounded-3xl bg-tile p-6 text-fg", className)}
+      className={cx(
+        "squircle flex flex-col gap-3 rounded-3xl bg-tile p-6 text-fg",
+        interactive && "relative transition-shadow duration-150 ease-bolt hover:shadow-md",
+        className,
+      )}
       {...props}
     >
+      {href !== undefined ? (
+        <Link href={href} className={actionClass}>
+          {actionName}
+        </Link>
+      ) : onClick ? (
+        <button type="button" onClick={onClick} className={actionClass}>
+          {actionName}
+        </button>
+      ) : null}
       <div className="flex items-start justify-between gap-3">
         <p className={cx(eyebrowText, "pt-1 text-fg-muted")}>{label}</p>
         {icon ? (
