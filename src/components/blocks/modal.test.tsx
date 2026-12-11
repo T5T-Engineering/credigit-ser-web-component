@@ -91,6 +91,14 @@ describe("Drawer", () => {
     expect(document.querySelector("dialog")).not.toHaveAttribute("open");
     expect(trigger).toHaveFocus();
   });
+
+  it.each([
+    ["large", "max-w-2xl"],
+    ["xlarge", "max-w-7xl"],
+  ] as const)("size %s sets the panel width", (size, cls) => {
+    render(<Drawer open onOpenChange={() => {}} title="Lines" size={size}>Body</Drawer>);
+    expect(document.querySelector("dialog")).toHaveClass(cls);
+  });
 });
 
 describe("nested dialogs", () => {
