@@ -80,12 +80,12 @@ export function BarChart({
             return (
               <Row
                 key={`${d.label}-${i}`}
-                {...(onBarClick ? { type: "button" as const, "aria-label": nameOf(d), onClick: () => onBarClick(d, i) } : {})}
+                {...(onBarClick ? { type: "button" as const, onClick: () => onBarClick(d, i) } : {})}
                 className={cx("grid w-full grid-cols-[minmax(0,8rem)_1fr_auto] items-center gap-3 text-left", onBarClick && cx(clickableClass, "-mx-2 px-2 py-1"))}
               >
                 <span className="truncate text-sm font-medium text-fg" title={d.label}>
                   {d.label}
-                </span>
+                </span>{" "}
                 <div className="h-3 w-full overflow-hidden rounded-full" style={{ backgroundColor: trackColor }} aria-hidden="true">
                   <div
                     title={d.caption ?? `${d.label}: ${valueFormatter(d.value)}`}

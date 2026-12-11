@@ -33,7 +33,8 @@ describe("BarChart onBarClick", () => {
     render(<BarChart data={bars} orientation={orientation} onBarClick={onBarClick} label="Stock by age" />);
     expect(screen.getByRole("group", { name: /Stock by age/ })).toBeInTheDocument();
     expect(screen.getAllByRole("button")).toHaveLength(3);
-    await userEvent.click(screen.getByRole("button", { name: "1–3 yrs: 80" }));
+    // Vertical columns show no text, so they carry "label: value"; horizontal rows are named by their visible label and value.
+    await userEvent.click(screen.getByRole("button", { name: /^1–3 yrs:? 80$/ }));
     expect(onBarClick).toHaveBeenCalledWith(bars[1], 1);
   });
 
@@ -58,7 +59,8 @@ describe("DonutChart onSegmentClick", () => {
   it("makes legend entries buttons and lets arcs respond to the pointer", async () => {
     const onSegmentClick = vi.fn();
     const { container } = render(<DonutChart segments={segments} onSegmentClick={onSegmentClick} label="Condition" />);
-    await userEvent.click(screen.getByRole("button", { name: "Used: 40 (40%)" }));
+    // Legend buttons are named by their visible label, value and share (label in name).
+    await userEvent.click(screen.getByRole("button", { name: "Used 40 40%" }));
     expect(onSegmentClick).toHaveBeenLastCalledWith(segments[1], 1);
     const arcs = container.querySelectorAll("g circle");
     await userEvent.click(arcs[0]!);
