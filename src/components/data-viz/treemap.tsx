@@ -159,10 +159,10 @@ export function Treemap({
               <span className="flex max-w-full items-center gap-1.5 text-sm font-semibold leading-tight">
                 <span aria-hidden="true" className={legendDotClass} style={{ backgroundColor: color }} />
                 <span className="truncate">{r.item.label}</span>
-              </span>
+              </span>{" "}
               <span className="max-w-full truncate font-mono text-sm font-medium leading-tight tabular-nums">
                 {valueFormatter(r.item.value)}
-                {showShare && <span className="ml-1 text-fg-muted">{pctFmt(share)}</span>}
+                {showShare && <>{" "}<span className="ml-1 text-fg-muted">{pctFmt(share)}</span></>}
               </span>
             </>
           ) : (
@@ -173,7 +173,9 @@ export function Treemap({
               key={`${r.item.label}-${r.index}`}
               type="button"
               title={r.item.caption ?? text}
-              aria-label={r.item.caption ?? text}
+              // A roomy tile is named by its visible label, value and share (WCAG 2.5.3 label in name); a small tile
+              // shows only a dot, so it carries the full text as its name.
+              aria-label={roomy ? undefined : r.item.caption ?? text}
               data-index={r.index}
               className={tileClass}
               style={style}
